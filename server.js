@@ -10,13 +10,11 @@ const fccTestingRoutes  = require('./routes/fcctesting.js');
 const runner            = require('./test-runner');
 
 const app = express();
-// Security headers
+// Configure security headers
 app.use(helmet());
 
-// Content Security Policy
 app.use(
   helmet.contentSecurityPolicy({
-    useDefaults: false,
     directives: {
       defaultSrc: ["'self'"],
       scriptSrc: ["'self'"],
