@@ -33,14 +33,14 @@ suite('Functional Tests', function () {
     chai.request(server)
       .get('/api/stock-prices')
       .query({
-        stock: 'AAPL',
+        stock: 'MSFT',
         like: true
-      })
+})
       .end(function (err, res) {
 
         assert.isNull(err);
         assert.equal(res.status, 200);
-        assert.equal(res.body.stockData.stock, 'AAPL');
+        assert.equal(res.body.stockData.stock, 'MSFT');
         assert.isNumber(res.body.stockData.price);
         assert.isAtLeast(res.body.stockData.likes, 1);
 
@@ -53,14 +53,14 @@ suite('Functional Tests', function () {
     chai.request(server)
       .get('/api/stock-prices')
       .query({
-        stock: 'AAPL',
+        stock: 'MSFT',
         like: true
-      })
+})
       .end(function (err, res) {
 
         assert.isNull(err);
         assert.equal(res.status, 200);
-        assert.equal(res.body.stockData.stock, 'AAPL');
+        assert.equal(res.body.stockData.stock, 'MSFT');
         assert.equal(res.body.stockData.likes, 1);
 
         done();
