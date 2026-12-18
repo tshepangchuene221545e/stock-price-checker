@@ -10,7 +10,7 @@ const fccTestingRoutes  = require('./routes/fcctesting.js');
 const runner            = require('./test-runner');
 
 const app = express();
-// Configure Content Security Policy
+// Configure security headers and Content Security Policy
 app.use(
   helmet({
     contentSecurityPolicy: {
@@ -18,11 +18,15 @@ app.use(
       directives: {
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'"],
-        styleSrc: ["'self'"]
+        styleSrc: ["'self'"],
+        objectSrc: ["'none'"],
+        baseUri: ["'self'"],
+        frameAncestors: ["'none'"]
       }
     }
   })
 );
+
 
 app.use('/public', express.static(process.cwd() + '/public'));
 

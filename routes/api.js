@@ -31,13 +31,24 @@ function getStockPrice(stock) {
 
           const result = JSON.parse(data);
 
-          const price = Number(result.latestPrice);
+          console.log('Stock API response:', result);
+          
+if (
+  !result ||
+  typeof result !== 'object' ||
+  result.latestPrice === null ||
+  result.latestPrice === undefined
+) {
+  return reject(new Error(`Invalid stock data for ${stock}`));
+}
 
-          if (!Number.isFinite(price)) {
-            return reject(new Error('Invalid stock price'));
-          }
+const price = Number(result.latestPrice);
 
-          resolve(price);
+if (!Number.isFinite(price) || price < 0) {
+  return reject(new Error(`Invalid stock price for ${stock}`));
+}
+
+resolve(price);
 
         } catch (error) {
           reject(error);
